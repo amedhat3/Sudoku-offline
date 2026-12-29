@@ -40,7 +40,7 @@ Steps for each task:
 | [~] | T02 Publish to GitHub Pages 📱 | T01 | [#2](../../issues/2) |
 | [~] | T03 Offline support 📱 | T02 | [#3](../../issues/3) |
 | | **Stage 2: game logic, no screens** | | |
-| [ ] | T04 Grid helpers | T01 | [#4](../../issues/4) |
+| [t] | T04 Grid helpers | T01 | [#4](../../issues/4) |
 | [ ] | T05 Solver | T04 | [#5](../../issues/5) |
 | [ ] | T06 Shuffle and pick a puzzle | T05 | [#6](../../issues/6) |
 | [ ] | T07 Difficulty rater, basic | T04 | [#7](../../issues/7) |
