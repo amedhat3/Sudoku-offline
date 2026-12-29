@@ -37,7 +37,7 @@ Steps for each task:
 | | **Stage 1: online and offline-capable** | | |
 | [x] | T00 Test setup | none | |
 | [x] | T01 App shell | T00 | [#1](../../issues/1) |
-| [t] | T02 Publish to GitHub Pages 📱 | T01 | [#2](../../issues/2) |
+| [~] | T02 Publish to GitHub Pages 📱 | T01 | [#2](../../issues/2) |
 | [ ] | T03 Offline support 📱 | T02 | [#3](../../issues/3) |
 | | **Stage 2: game logic, no screens** | | |
 | [ ] | T04 Grid helpers | T01 | [#4](../../issues/4) |
