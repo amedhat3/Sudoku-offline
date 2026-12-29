@@ -1,0 +1,42 @@
+// Opens the app like an iPhone would, for acceptance tests.
+//   const app = useApp();
+//   test('T01 A1: ...', async (t) => { const page = await app.open(t, '?screen=home'); ... });
+import { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { startServer } from '../../tools/serve.mjs';
+
+const { chromium, devices } = createRequire(import.meta.url)('playwright');
+
+export function useApp() {
+  let server, browser;
+  before(async () => { server = await startServer(); browser = await chromium.launch(); });
+  after(async () => { await browser?.close(); await server?.close(); });
+
+  return {
+    // The test fails if the page logs an error, unless allowErrors is set.
+    async open(t, address = '', { allowErrors = false, ...options } = {}) {
+      const { defaultBrowserType, ...iphone } = devices['iPhone 15'];
+      const context = await browser.newContext({ ...iphone, ...options });
+      const page = await context.newPage();
+      page.setDefaultTimeout(5000);
+      const errors = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+      t.after(async () => {
+        await context.close();
+        if (!allowErrors) assert.deepEqual(errors, [], 'the page logged errors');
+      });
+      await page.goto(server.url + address);
+      return page;
+    },
+    // Empty page for testing one component. Import it with page.evaluate(() => import('../js/ui/x.js')).
+    async openBlank(t, styles = []) {
+      const page = await this.open(t, 'test/blank.html');
+      for (const s of styles) await page.addStyleTag({ url: `../${s}` });
+      return page;
+    },
+    // Saved in test-output/ so the user can look at it.
+    shot: (page, name) => page.screenshot({ path: `test-output/${name}.png` }),
+  };
+}
