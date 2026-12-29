@@ -34,7 +34,7 @@ Steps for each task:
 |---|---|---|
 | | **Stage 1: online and offline-capable** | |
 | [x] | T00 Test setup | none |
-| [ ] | T01 App shell | T00 |
+| [t] | T01 App shell | T00 |
 | [ ] | T02 Publish to GitHub Pages 📱 | T01 |
 | [ ] | T03 Offline support 📱 | T02 |
 | | **Stage 2: game logic, no screens** | |
