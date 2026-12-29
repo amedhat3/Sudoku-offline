@@ -11,7 +11,7 @@ export function mount(root, { store, go }) {
     <div class="home">
       <img src="icons/icon-192.png" alt="" width="84" height="84">
       <h1>Offline Sudoku</h1>
-      <p class="soft">Play anywhere, even on a plane.</p>
+      <p class="soft tagline">No ads, no tracking, no cookies. Just fun! 🎉</p>
       <p class="ready" data-testid="offline-ready" hidden>Ready for offline use</p>
       ${needsInstallHelp(store) ? installHelp : ''}
       ${game ? `<button class="button continue" data-action="continue">Continue<small>${LEVELS[game.level]} · ${clock(game.elapsed)}</small></button>` : ''}

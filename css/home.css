@@ -4,6 +4,7 @@
 .continue { display: grid; align-content: center; min-height: 66px; margin-top: 14px; }
 .continue small { font-weight: 450; opacity: 0.85; font-variant-numeric: tabular-nums; }
 
+.tagline { font-size: 15px; text-wrap: balance; }
 .ready { color: var(--accent); font-size: 15px; font-weight: 600; }
 .ready::before { content: "✓ "; }
 
