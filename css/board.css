@@ -1,0 +1,65 @@
+.board {
+  container-type: inline-size;
+  display: grid;
+  grid-template: repeat(9, 1fr) / repeat(9, 1fr);
+  width: 100%;
+  aspect-ratio: 1;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--card);
+}
+
+.cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--own, #0d6e64);
+  font-size: 7cqw;
+  line-height: 1;
+}
+.cell:nth-child(9n + 3), .cell:nth-child(9n + 6) { border-right: 2px solid var(--ink); }
+.cell:nth-child(9n) { border-right: 0; }
+.cell:nth-child(n + 19):nth-child(-n + 27), .cell:nth-child(n + 46):nth-child(-n + 54) { border-bottom: 2px solid var(--ink); }
+.cell:nth-child(n + 73) { border-bottom: 0; }
+
+.digit { font-weight: 500; }
+.notes {
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  width: 100%;
+  height: 100%;
+  padding: 3%;
+  color: var(--soft);
+  font-size: 2.9cqw;
+}
+.notes i { display: grid; place-items: center; min-width: 0; min-height: 0; font-style: normal; }
+.notes .bold { color: var(--ink); font-weight: 800; }
+
+/* Later rules win, so warnings stay visible on a selected cell. */
+.cell[data-state~="given"] { color: var(--ink); }
+.cell[data-state~="given"] .digit { font-weight: 650; }
+.cell[data-state~="area"] { background: #efe9d8; }
+.cell[data-state~="same"] { background: #bcded6; }
+.cell[data-state~="hint"] { background: #ffe9bd; box-shadow: inset 0 0 0 2px #d98a16; }
+.cell[data-state~="selected"] { background: #ffcf70; }
+.cell[data-state~="duplicate"], .cell[data-state~="mistake"] { color: var(--warn); }
+.cell[data-state~="duplicate"]:not([data-state~="selected"]) { background: #f8d9cf; }
+
+/* A mark next to the colour, for people who do not see red well. */
+.cell[data-state~="duplicate"]::after, .cell[data-state~="mistake"]::after {
+  content: "";
+  position: absolute;
+  top: 8%;
+  right: 8%;
+  width: 16%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--warn);
+}
+.cell[data-state~="mistake"]::after { border-radius: 0; width: 60%; height: 2px; aspect-ratio: auto; top: 50%; right: 20%; rotate: -45deg; }
