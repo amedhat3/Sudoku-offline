@@ -43,3 +43,16 @@ test('T18 B3: the game is saved after every move', async (t) => {
   await enter(page, 0, 9);
   assert.equal(await valueAt(page, 0), 5, 'a given stays');
 });
+
+test('T18 B4: the whole game fits without scrolling, from the iPhone SE on', async (t) => {
+  const page = await open(t, { game: sampleGame(), settings: { ...SETTINGS, mistakeLimit: true } });
+  // The space inside the safe areas, from the Home Screen and in Safari.
+  for (const [width, height] of [[375, 647], [375, 553], [375, 728], [375, 629], [393, 759], [393, 659], [440, 860]]) {
+    await page.setViewportSize({ width, height });
+    const [content, digits, cellSize] = await page.evaluate(() => [
+      document.documentElement.scrollHeight, document.querySelector('.digits').getBoundingClientRect().bottom,
+      document.querySelector('[data-cell]').getBoundingClientRect().width]);
+    assert.ok(content <= height && digits <= height, `${width} x ${height}: ${content} high`);
+    assert.ok(cellSize >= 32, `${width} x ${height}: cells of ${cellSize}`);
+  }
+});

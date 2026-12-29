@@ -394,6 +394,7 @@ Lines starting with A, B or P are the checks. `npm run verify` reads them from h
 - B1 a new game is recorded in the store once
 - B2 the number of mistakes is shown only when mistakes are visible
 - B3 the game is saved after every move
+- B4 the whole game fits without scrolling on every iPhone since the SE
 - P1 play a few minutes: digits are easy to hit and nothing zooms or scrolls
 
 **T19 Timer and pause**
