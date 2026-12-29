@@ -24,7 +24,10 @@ export function importBackup(root, store, onDone) {
   const input = document.createElement('input');
   input.type = 'file';
   input.accept = '.json,application/json';
+  input.hidden = true;
+  root.append(input); // Safari may drop a file input that is not on the page
   input.addEventListener('change', async () => {
+    input.remove();
     const text = await input.files[0].text().catch(() => '');
     const { ok, games, error } = store.readBackup(text);
     if (!ok) {
