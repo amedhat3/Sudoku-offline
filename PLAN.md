@@ -42,7 +42,7 @@ Steps for each task:
 | | **Stage 2: game logic, no screens** | | |
 | [x] | T04 Grid helpers | T01 | [#4](../../issues/4) |
 | [x] | T05 Solver | T04 | [#5](../../issues/5) |
-| [t] | T06 Shuffle and pick a puzzle | T05 | [#6](../../issues/6) |
+| [x] | T06 Shuffle and pick a puzzle | T05 | [#6](../../issues/6) |
 | [ ] | T07 Difficulty rater, basic | T04 | [#7](../../issues/7) |
 | [ ] | T08 Difficulty rater, advanced | T07 | [#8](../../issues/8) |
 | [ ] | T09 Puzzle pack: Easy, Medium | T05, T07 | [#9](../../issues/9) |
