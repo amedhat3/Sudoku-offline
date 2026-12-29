@@ -1,5 +1,6 @@
 // Solves a puzzle the way a person does and reports how hard it was.
 import { UNITS, DIGITS, candidates, conflicts, PEERS } from './grid.js';
+import { fish, xyWing } from './rater-advanced.js';
 import { choose, digitsOf, elimination, has, removals, sizeOf } from './rater-tools.js';
 
 function nakedSingle(cands) {
@@ -39,7 +40,7 @@ function lockedCandidates(cands) {
 }
 
 // n cells of a unit that share n digits: no other cell of the unit can have them.
-export function nakedSet(cands, n, technique) {
+function nakedSet(cands, n, technique) {
   for (const unit of UNITS) {
     const small = unit.filter((c) => cands[c] && sizeOf(cands[c]) <= n);
     for (const cells of choose(small, n)) {
@@ -53,7 +54,7 @@ export function nakedSet(cands, n, technique) {
 }
 
 // n digits that only fit in n cells of a unit: those cells can have nothing else.
-export function hiddenSet(cands, n, technique) {
+function hiddenSet(cands, n, technique) {
   for (const unit of UNITS) {
     const rare = DIGITS.filter((d) => {
       const places = unit.filter((c) => has(cands[c], d)).length;
@@ -77,6 +78,11 @@ const TECHNIQUES = [
   { name: 'lockedCandidates', level: 'hard', find: lockedCandidates },
   { name: 'nakedPair', level: 'hard', find: (c) => nakedSet(c, 2, 'nakedPair') },
   { name: 'hiddenPair', level: 'hard', find: (c) => hiddenSet(c, 2, 'hiddenPair') },
+  { name: 'nakedTriple', level: 'expert', find: (c) => nakedSet(c, 3, 'nakedTriple') },
+  { name: 'hiddenTriple', level: 'expert', find: (c) => hiddenSet(c, 3, 'hiddenTriple') },
+  { name: 'xWing', level: 'expert', find: (c) => fish(c, 2, 'xWing') },
+  { name: 'xyWing', level: 'master', find: xyWing },
+  { name: 'swordfish', level: 'master', find: (c) => fish(c, 3, 'swordfish') },
 ];
 export const TECHNIQUE_NAMES = TECHNIQUES.map((t) => t.name);
 
