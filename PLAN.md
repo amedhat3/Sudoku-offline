@@ -58,7 +58,7 @@ Steps for each task:
 | [~] | T18 Game screen 📱 | T06, T09, T13, T14, T15, T16, T17 | [#18](../../issues/18) |
 | [~] | T19 Timer and pause 📱 | T18 | [#19](../../issues/19) |
 | [x] | T20 Home screen | T18 | [#20](../../issues/20) |
-| [ ] | T21 End of game 📱 | T20 | [#21](../../issues/21) |
+| [t] | T21 End of game 📱 | T20 | [#21](../../issues/21) |
 | | **Stage 4: everything else** | | |
 | [ ] | T22 Settings screen | T18 | [#22](../../issues/22) |
 | [ ] | T23 Statistics screen | T14, T15 | [#23](../../issues/23) |
