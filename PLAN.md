@@ -57,7 +57,7 @@ Steps for each task:
 | [x] | T17 Keypad and action bar | T01 | [#17](../../issues/17) |
 | [~] | T18 Game screen 📱 | T06, T09, T13, T14, T15, T16, T17 | [#18](../../issues/18) |
 | [~] | T19 Timer and pause 📱 | T18 | [#19](../../issues/19) |
-| [ ] | T20 Home screen | T18 | [#20](../../issues/20) |
+| [t] | T20 Home screen | T18 | [#20](../../issues/20) |
 | [ ] | T21 End of game 📱 | T20 | [#21](../../issues/21) |
 | | **Stage 4: everything else** | | |
 | [ ] | T22 Settings screen | T18 | [#22](../../issues/22) |
