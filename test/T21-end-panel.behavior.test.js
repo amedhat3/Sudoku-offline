@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { savedData, useApp } from './helpers/app.js';
+import { savedData, until, useApp } from './helpers/app.js';
 import { act, almostDone, byId, enter, valueAt } from './helpers/play.js';
 import { SETTINGS, sampleGame } from './fixtures.js';
 
@@ -33,13 +33,14 @@ test('T21 B2: a loss has its own panel and is recorded as lost', async (t) => {
   assert.equal(await savedData(page, 'game'), null);
   await app.shot(page, 'T21-B2-lost');
   await byId(page, 'again').tap();
-  await page.waitForFunction(() => document.querySelectorAll('[data-cell]').length === 81 && !document.querySelector('dialog'));
-  assert.equal((await savedData(page, 'results')).length, 2);
+  await until(page, () => JSON.parse(localStorage.getItem('sudoku.v1.results')).length === 2);
+  assert.equal(await byId(page, 'end-panel').count(), 0);
+  assert.equal((await savedData(page, 'game')).status, 'playing');
 });
 
 test('T21 B3: a full wrong grid says so without saying where, and the game goes on', async (t) => {
   // 7 clashes with the row, so the grid is full but wrong.
-  const page = await open(t, { game: almostDone([2]), settings: { ...SETTINGS, highlightDuplicates: false } });
+  const page = await open(t, { game: almostDone([2]), settings: { ...SETTINGS, highlightDuplicates: false, hideUsedNumbers: false } });
   await enter(page, 2, 7);
   const text = await byId(page, 'wrong-panel').innerText();
   assert.doesNotMatch(text, /row|column|\d/i);
