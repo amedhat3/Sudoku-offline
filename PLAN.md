@@ -51,7 +51,7 @@ Steps for each task:
 | [x] | T12 Moves: place, erase, notes | T04, T11 | [#12](../../issues/12) |
 | [x] | T13 Undo, completed units, win and loss | T12 | [#13](../../issues/13) |
 | [x] | T14 Saving | T01 | [#14](../../issues/14) |
-| [ ] | T15 Statistics maths | T01 | [#15](../../issues/15) |
+| [t] | T15 Statistics maths | T01 | [#15](../../issues/15) |
 | | **Stage 3: playable game** | | |
 | [ ] | T16 Board | T04 | [#16](../../issues/16) |
 | [ ] | T17 Keypad and action bar | T01 | [#17](../../issues/17) |
