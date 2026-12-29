@@ -1,0 +1,52 @@
+.keypad { display: grid; gap: 14px; }
+
+.actions { display: grid; grid-template-columns: repeat(4, 1fr); }
+.actions button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  min-height: 60px;
+  color: var(--soft);
+  font-size: 14px;
+  font-weight: 550;
+}
+.actions button:active { color: var(--accent); }
+.actions button[data-state~="on"] { color: var(--accent); }
+.actions button:disabled { opacity: 0.45; }
+
+.badge {
+  position: absolute;
+  top: 0;
+  left: calc(50% + 6px);
+  min-width: 22px;
+  padding: 1px 6px;
+  border-radius: 11px;
+  background: #8b9894;
+  color: #fff;
+  font-size: 11.5px;
+  line-height: 18px;
+  text-align: center;
+}
+[data-state~="on"] .badge, [data-action="hint"]:enabled .badge { background: var(--accent); }
+
+.digits { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
+.digits button {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: 60px;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: 0 1px 0 var(--line);
+  color: var(--accent);
+  font-size: 30px;
+  font-weight: 500;
+}
+.digits button:active { background: var(--tint); }
+.digits button:disabled { background: none; box-shadow: none; color: #9aa7a2; }
+.digits button[data-state~="locked"] { background: var(--accent); color: var(--accent-ink); }
+
+/* While notes are on, digits look like notes: smaller and grey. */
+.notes-on .digits button:not([data-state~="locked"]) { color: var(--soft); font-size: 22px; background: none; box-shadow: inset 0 0 0 1.5px var(--line); }
