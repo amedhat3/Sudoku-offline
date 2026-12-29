@@ -1,5 +1,6 @@
 // The game screen: joins the board, the keypad, the rules and saving.
 import { erase, mistakesVisible, newGame, place, toggleNote, undo } from '../core/game.js';
+import { HINTS_PER_GAME, applyHint, getHint } from '../core/hints.js';
 import { makeRng, pickPuzzle } from '../core/shuffle.js';
 import { computeStats } from '../core/stats.js';
 import { PACK } from '../data/puzzles.js';
@@ -10,9 +11,9 @@ import { ICONS } from '../ui/icons.js';
 import { createKeypad } from '../ui/keypad.js';
 import { openPanel } from '../ui/panel.js';
 import { createTimer } from '../ui/timer.js';
+import { showToast } from '../ui/toast.js';
 import { createWakeLock } from '../ui/wake-lock.js';
 
-const HINTS_PER_GAME = 3;
 const SAVE_EVERY = 5; // seconds, in case iOS closes the app without warning
 const RECENT = 150; // puzzles that are not picked again yet
 
@@ -34,6 +35,7 @@ export function mount(root, ctx, params) {
   }
   let selected = null;
   let notesOn = false;
+  let highlight = []; // cells marked by a hint
 
   const before = computeStats(store.loadResults(), { level: game.level });
   const best = before.bestScore.month;
@@ -52,12 +54,12 @@ export function mount(root, ctx, params) {
     </div>`;
   const byId = (id) => root.querySelector(`[data-testid="${id}"]`);
 
-  const board = createBoard({ onCell(cell) { selected = cell; render(); } });
+  const board = createBoard({ onCell(cell) { selected = cell; highlight = []; render(); } });
   const keypad = createKeypad({ onDigit: enterDigit, onDigitHold() {}, onAction });
   root.append(board.el, keypad.el);
 
   function render() {
-    board.update({ game, selected, settings });
+    board.update({ game, selected, settings, highlight });
     keypad.update({ game, notesOn, hintsLeft: HINTS_PER_GAME - game.hintsUsed, lockedDigit: null, settings });
     byId('score').textContent = number(game.score);
     byId('mistakes').hidden = !mistakesVisible(settings);
@@ -67,6 +69,7 @@ export function mount(root, ctx, params) {
   function play(move) {
     if (move.game === game) return;
     game = move.game;
+    highlight = [];
     store.saveGame(game.status === 'playing' ? game : null);
     render();
     for (const event of move.events) react(event);
@@ -87,9 +90,23 @@ export function mount(root, ctx, params) {
     play(notesOn ? toggleNote(game, selected, digit) : place(game, selected, digit, settings));
   }
 
+  function useHint(hint) {
+    const again = hint.kind === 'wrong' && highlight.includes(hint.cell); // already pointed out
+    if (!again) {
+      selected = hint.cell;
+      play(applyHint(game, hint, settings));
+    }
+    if (hint.kind === 'wrong' && game.hintsUsed) {
+      highlight = hint.highlight;
+      render();
+      showToast(root, hint.text);
+    }
+  }
+
   function onAction(name) {
     if (name === 'undo') play(undo(game));
     if (name === 'erase' && selected !== null) play(erase(game, selected));
+    if (name === 'hint') useHint(getHint(game, selected));
     if (name === 'notes') { notesOn = !notesOn; render(); }
   }
 
