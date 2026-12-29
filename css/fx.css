@@ -1,0 +1,13 @@
+.points {
+  position: fixed;
+  z-index: 2;
+  translate: -50% -50%;
+  color: var(--accent);
+  font-weight: 700;
+  text-shadow: 0 0 4px var(--card), 0 0 4px var(--card);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

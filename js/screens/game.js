@@ -74,8 +74,21 @@ export function mount(root, ctx, params) {
     highlight = [];
     store.saveGame(game.status === 'playing' ? game : null);
     render();
+    celebrate(move.events);
     for (const event of move.events) react(event);
   }
+
+  // Effects follow the events, which depend on repeated digits only, so they never give away the answer.
+  function celebrate(events) {
+    const units = events.filter((e) => e.type === 'unitDone');
+    if (settings.highlightCombos) for (const { cells } of units) board.flash(cells);
+    for (const e of events) {
+      if (e.type === 'placed' && e.points && settings.animatedScoring) board.popPoints(e.cell, e.points);
+      if (e.type === 'digitDone' && settings.solvedNumberAnimation) board.pulse(cellsWith(e.digit));
+    }
+    if (units.length > 1 && settings.bestMove) showToast(root, units.length > 2 ? 'Three in one move!' : 'Two in one move!');
+  }
+  const cellsWith = (digit) => game.values.flatMap((v, i) => (v === digit ? [i] : []));
 
   function react({ type }) {
     if (type === 'won' || type === 'lost') {

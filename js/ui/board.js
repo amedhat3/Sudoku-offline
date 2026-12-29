@@ -1,6 +1,7 @@
 // The 9x9 board. It only shows a game, it never changes one.
 import { DIGITS, PEERS, conflicts } from '../core/grid.js';
 import { mistakesVisible } from '../core/game.js';
+import { canMove, play } from './motion.js';
 
 const has = (mask, digit) => (mask & (1 << digit)) !== 0;
 
@@ -64,5 +65,30 @@ export function createBoard({ onCell }) {
     });
   }
 
-  return { el, update, flash() {}, popPoints() {} };
+  // A wave of colour over a finished row, column or box.
+  function flash(list) {
+    list.forEach((c, k) => play(cells[c], 'wave', [{ backgroundColor: '#6fc3b3' }, {}], { duration: 500, delay: k * 35 }));
+  }
+
+  // All digits of a finished number grow for a moment.
+  function pulse(list) {
+    for (const c of list) play(cells[c].querySelector('.digit'), 'pulse', [{ scale: 1 }, { scale: 1.4 }, { scale: 1 }], { duration: 450 });
+  }
+
+  // Points that float up from a cell. Outside the board, because the board cuts off its edges.
+  function popPoints(cell, n) {
+    if (!canMove()) return;
+    const box = cells[cell].getBoundingClientRect();
+    const points = document.createElement('span');
+    points.className = 'points';
+    points.textContent = `+${n}`;
+    points.setAttribute('aria-hidden', 'true');
+    points.style.left = `${box.left + box.width / 2}px`;
+    points.style.top = `${box.top}px`;
+    el.parentElement.append(points);
+    play(points, 'points', [{ opacity: 1 }, { opacity: 0, transform: 'translateY(-34px)' }], { duration: 900 })
+      .finished.catch(() => {}).then(() => points.remove());
+  }
+
+  return { el, update, flash, pulse, popPoints };
 }

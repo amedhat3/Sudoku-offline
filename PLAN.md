@@ -64,7 +64,7 @@ Steps for each task:
 | [x] | T23 Statistics screen | T14, T15 | [#23](../../issues/23) |
 | [x] | T24 Hints | T08, T18 | [#24](../../issues/24) |
 | [x] | T25 Smart Hints | T24 | [#25](../../issues/25) |
-| [t] | T26 Animations | T18 | [#26](../../issues/26) |
+| [x] | T26 Animations | T18 | [#26](../../issues/26) |
 | [ ] | T27 Sounds and vibration 📱 | T18 | [#27](../../issues/27) |
 | [ ] | T28 Number-first input | T18 | [#28](../../issues/28) |
 | [ ] | T29 Backup and restore 📱 | T22 | [#29](../../issues/29) |
@@ -189,7 +189,7 @@ computeStats(results, { level, period, now })
 **Components:**
 
 ```js
-createBoard({ onCell })       // { el, update({ game, selected, settings, highlight }), flash(cells), popPoints(cell, n) }
+createBoard({ onCell })       // { el, update({ game, selected, settings, highlight }), flash(cells), pulse(cells), popPoints(cell, n) }
 createKeypad({ onDigit, onDigitHold, onAction })
                               // { el, update({ game, notesOn, hintsLeft, lockedDigit, settings }) }
                               // actions: 'undo' 'erase' 'notes' 'hint'
@@ -206,7 +206,8 @@ createKeypad({ onDigit, onDigitHold, onAction })
 | Home | `data-level="hard"`, `data-action="continue"` |
 | Settings | `data-setting="autoCheck"` on the checkbox |
 | Statistics | `data-stat="winRate"`, `data-period="week"`, `data-level="hard"` |
-| Anything else | `data-testid`: `score time mistakes pause pause-panel resume end-panel hint-panel confirm cancel new-game again wrong-panel keep-looking confirm-panel install-help offline-ready export import reset` |
+| Effects | animations named `wave`, `pulse` and `points` |
+| Anything else | `data-testid`: `toast score time mistakes pause pause-panel resume end-panel hint-panel confirm cancel new-game again wrong-panel keep-looking confirm-panel install-help offline-ready export import reset` |
 
 ## Tasks
 
