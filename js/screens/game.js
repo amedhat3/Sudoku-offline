@@ -38,6 +38,7 @@ export function mount(root, ctx, params) {
   }
   let selected = null;
   let notesOn = false;
+  let lockedDigit = null; // set by holding a digit when "Digit first" is on
   let highlight = []; // cells marked by a hint
   let closeHint = null; // set while the Smart Hint panel is open
 
@@ -58,13 +59,13 @@ export function mount(root, ctx, params) {
     </div>`;
   const byId = (id) => root.querySelector(`[data-testid="${id}"]`);
 
-  const board = createBoard({ onCell(cell) { closeHint?.(); selected = cell; highlight = []; render(); } });
-  const keypad = createKeypad({ onDigit: enterDigit, onDigitHold() {}, onAction });
+  const board = createBoard({ onCell: tapCell });
+  const keypad = createKeypad({ onDigit: tapDigit, onDigitHold: holdDigit, onAction });
   root.append(board.el, keypad.el);
 
   function render() {
-    board.update({ game, selected, settings, highlight });
-    keypad.update({ game, notesOn, hintsLeft: HINTS_PER_GAME - game.hintsUsed, lockedDigit: null, settings });
+    board.update({ game, selected, settings, highlight, focusDigit: lockedDigit });
+    keypad.update({ game, notesOn, hintsLeft: HINTS_PER_GAME - game.hintsUsed, lockedDigit, settings });
     byId('score').textContent = number(game.score);
     byId('mistakes').hidden = !mistakesVisible(settings);
     byId('mistakes').querySelector('span').textContent = settings.mistakeLimit ? `${game.mistakes} / 3` : game.mistakes;
@@ -74,6 +75,7 @@ export function mount(root, ctx, params) {
     if (move.game === game) return;
     game = move.game;
     highlight = [];
+    if (lockedDigit && !notesOn && cellsWith(lockedDigit).length === 9) lockedDigit = null;
     store.saveGame(game.status === 'playing' ? game : null);
     render();
     const type = Object.keys(EVENT_SOUNDS).find((name) => move.events.some((e) => e.type === name));
@@ -108,6 +110,30 @@ export function mount(root, ctx, params) {
   function enterDigit(digit) {
     if (selected === null) return;
     play(notesOn ? toggleNote(game, selected, digit) : place(game, selected, digit, settings));
+  }
+
+  function tapCell(cell) {
+    closeHint?.();
+    selected = cell;
+    highlight = [];
+    render();
+    if (lockedDigit && !game.values[cell]) enterDigit(lockedDigit);
+  }
+
+  function lock(digit) {
+    lockedDigit = digit;
+    render();
+  }
+
+  // While a digit is locked, tapping digits only moves or removes the lock.
+  function tapDigit(digit) {
+    if (lockedDigit) lock(digit === lockedDigit ? null : digit);
+    else enterDigit(digit);
+  }
+
+  function holdDigit(digit) {
+    if (settings.numberFirst) lock(digit);
+    else enterDigit(digit); // a slow tap
   }
 
   function useHint(hint) {

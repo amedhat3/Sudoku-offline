@@ -6,10 +6,11 @@ import { canMove, play } from './motion.js';
 const has = (mask, digit) => (mask & (1 << digit)) !== 0;
 
 // Which marks each cell gets. See "Test hooks" in PLAN.md.
-function cellStates({ game, selected, settings, highlight = [] }) {
+// focusDigit: the digit to mark instead of the one in the selected cell.
+function cellStates({ game, selected, settings, highlight = [], focusDigit }) {
   const states = Array.from({ length: 81 }, () => []);
   const { values, givens, solution } = game;
-  const digit = values[selected] ?? 0;
+  const digit = focusDigit || (values[selected] ?? 0);
   values.forEach((v, i) => {
     if (givens[i] !== '0') states[i].push('given');
     if (digit && v === digit && i !== selected && settings.highlightIdentical) states[i].push('same');
@@ -47,8 +48,8 @@ export function createBoard({ onCell }) {
   });
 
   function update(view) {
-    const { game, selected, settings } = view;
-    const digit = settings.highlightIdentical ? game.values[selected] ?? 0 : 0;
+    const { game, selected, settings, focusDigit } = view;
+    const digit = settings.highlightIdentical ? focusDigit || (game.values[selected] ?? 0) : 0;
     const states = cellStates(view);
     cells.forEach((button, i) => {
       const value = game.values[i];
