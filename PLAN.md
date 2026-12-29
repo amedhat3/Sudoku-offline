@@ -69,7 +69,7 @@ Steps for each task:
 | [x] | T28 Number-first input | T18 | [#28](../../issues/28) |
 | [~] | T29 Backup and restore 📱 | T22 | [#29](../../issues/29) |
 | [~] | T30 Install help 📱 | T03 | [#30](../../issues/30) |
-| [ ] | T31 Final iPhone check 📱 | all | [#31](../../issues/31) |
+| [~] | T31 Final iPhone check 📱 | all | [#31](../../issues/31) |
 
 The game is playable after T21.
 
