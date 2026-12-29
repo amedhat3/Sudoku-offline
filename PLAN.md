@@ -70,6 +70,7 @@ Steps for each task:
 | [~] | T29 Backup and restore 📱 | T22 | [#29](../../issues/29) |
 | [~] | T30 Install help 📱 | T03 | [#30](../../issues/30) |
 | [~] | T31 Final iPhone check 📱 | all | [#31](../../issues/31) |
+| [ ] | T32 New line on the home screen | T20 | [#32](../../issues/32) |
 
 The game is playable after T21.
 
@@ -506,6 +507,14 @@ Lines starting with A, B or P are the checks. `npm run verify` reads them from h
 - A1 one long run passes with the network off: new game, notes, hint, reopen, win, statistics, export and import
 - P1 in airplane mode, play a full game from the Home Screen, closing the app once in the middle
 - P2 install it on a second iPhone from the link and repeat
+
+### Backlog: added after the first plan
+
+**T32 New line on the home screen**
+- Files: `js/screens/home.js`
+- Do: the line under the title becomes "No ads, no tracking, no cookies. Just fun! 🎉". A test keeps the claim true.
+- A1 the home screen shows the new line and the old one is gone
+- B1 playing a game sets no cookies and contacts no other server
 
 ## Later
 
