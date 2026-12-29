@@ -4,7 +4,9 @@ A single-player Sudoku web app (PWA). It is added to the iPhone Home Screen, wor
 
 ## How to work through this plan
 
-To build, start a session and say: **"Do the next task in PLAN.md"**. Use one new session per task, because a short session uses fewer tokens.
+To build, start a session and say: **"Do the next task in PLAN.md"**. A new session per task uses the fewest tokens.
+
+Every task has a GitHub issue with the motivation, requirements, corner cases, checks and tests. This file has the order, the shared decisions and contracts, and the checks that `npm run verify` reads.
 
 Tests come first. Every task has three kinds of checks:
 
@@ -14,11 +16,11 @@ Tests come first. Every task has three kinds of checks:
 
 Steps for each task:
 
-1. **Pick.** Take the first task marked `[t]`, otherwise the first `[ ]` whose "Needs" are all `[x]`. If any task is `[~]`, ask the user for its iPhone checks first and do not start a new one.
-2. **Read** only Decisions, Contracts and that one task. Open other files only if the task names them.
+1. **Pick.** Take the first task marked `[t]`, otherwise the first `[ ]` whose "Needs" are all `[x]`. A task marked `[~]` counts as done for "Needs", but remind the user of its open iPhone checks.
+2. **Read** only Decisions, Contracts, that one task and its issue (`gh api repos/amedhat3/sudoku-offline/issues/5 --jq .body`). Open other files only if they are named there.
 3. **Tests.** Write one test per A and B check, named `T05 A1: ...`, in `test/T05-<name>.acceptance.test.js` and `test/T05-<name>.behavior.test.js`. Run `npm run verify -- T05 --red`: it passes only when every check has a test and they fail. Mark the task `[t]`, commit as `T05 tests: solver`, push.
 4. **Code.** Write the code until `npm run verify -- T05` says PASS. It runs this task's checks and those of every finished task, so a break shows up at once. Do not edit the tests here. If a test is wrong, fix it in its own commit and tell the user why. After PASS, break one line on purpose in a scratch copy and make sure a test notices.
-5. **Finish.** Mark the task `[x]`, or `[~]` if it has P checks. Commit as `T05: solver`, push. Show the user the verify output and the screenshots from `test-output/`. Then stop.
+5. **Finish.** Mark the task `[x]`, or `[~]` if it has P checks. Commit as `T05: solver` with `Closes #5`, or `Refs #5` while P checks are open. Push, and merge into `main` once verify says PASS. Show the user the result and the screenshots from `test-output/`.
 
 **If a session dies in the middle:** start again and say the same sentence. The mark shows where to continue: `[ ]` starts with the tests, `[t]` has its tests and only needs the code. Finished tasks are never redone.
 
@@ -30,44 +32,44 @@ Steps for each task:
 
 `[ ]` not started, `[t]` tests written, `[~]` waiting for your iPhone check, `[x]` done. 📱 = has iPhone checks.
 
-| Done | Task | Needs |
-|---|---|---|
-| | **Stage 1: online and offline-capable** | |
-| [x] | T00 Test setup | none |
-| [t] | T01 App shell | T00 |
-| [ ] | T02 Publish to GitHub Pages 📱 | T01 |
-| [ ] | T03 Offline support 📱 | T02 |
-| | **Stage 2: game logic, no screens** | |
-| [ ] | T04 Grid helpers | T01 |
-| [ ] | T05 Solver | T04 |
-| [ ] | T06 Shuffle and pick a puzzle | T05 |
-| [ ] | T07 Difficulty rater, basic | T04 |
-| [ ] | T08 Difficulty rater, advanced | T07 |
-| [ ] | T09 Puzzle pack: Easy, Medium | T05, T07 |
-| [ ] | T10 Puzzle pack: Hard, Expert, Master | T08, T09 |
-| [ ] | T11 Scoring | T01 |
-| [ ] | T12 Moves: place, erase, notes | T04, T11 |
-| [ ] | T13 Undo, completed units, win and loss | T12 |
-| [ ] | T14 Saving | T01 |
-| [ ] | T15 Statistics maths | T01 |
-| | **Stage 3: playable game** | |
-| [ ] | T16 Board | T04 |
-| [ ] | T17 Keypad and action bar | T01 |
-| [ ] | T18 Game screen 📱 | T06, T09, T13, T14, T16, T17 |
-| [ ] | T19 Timer and pause 📱 | T18 |
-| [ ] | T20 Home screen | T18 |
-| [ ] | T21 End of game 📱 | T20 |
-| | **Stage 4: everything else** | |
-| [ ] | T22 Settings screen | T18 |
-| [ ] | T23 Statistics screen | T14, T15 |
-| [ ] | T24 Hints | T08, T18 |
-| [ ] | T25 Smart Hints | T24 |
-| [ ] | T26 Animations | T18 |
-| [ ] | T27 Sounds and vibration 📱 | T18 |
-| [ ] | T28 Number-first input | T18 |
-| [ ] | T29 Backup and restore 📱 | T22 |
-| [ ] | T30 Install help 📱 | T03 |
-| [ ] | T31 Final iPhone check 📱 | all |
+| Done | Task | Needs | Issue |
+|---|---|---|---|
+| | **Stage 1: online and offline-capable** | | |
+| [x] | T00 Test setup | none | |
+| [t] | T01 App shell | T00 | [#1](../../issues/1) |
+| [ ] | T02 Publish to GitHub Pages 📱 | T01 | [#2](../../issues/2) |
+| [ ] | T03 Offline support 📱 | T02 | [#3](../../issues/3) |
+| | **Stage 2: game logic, no screens** | | |
+| [ ] | T04 Grid helpers | T01 | [#4](../../issues/4) |
+| [ ] | T05 Solver | T04 | [#5](../../issues/5) |
+| [ ] | T06 Shuffle and pick a puzzle | T05 | [#6](../../issues/6) |
+| [ ] | T07 Difficulty rater, basic | T04 | [#7](../../issues/7) |
+| [ ] | T08 Difficulty rater, advanced | T07 | [#8](../../issues/8) |
+| [ ] | T09 Puzzle pack: Easy, Medium | T05, T07 | [#9](../../issues/9) |
+| [ ] | T10 Puzzle pack: Hard, Expert, Master | T08, T09 | [#10](../../issues/10) |
+| [ ] | T11 Scoring | T01 | [#11](../../issues/11) |
+| [ ] | T12 Moves: place, erase, notes | T04, T11 | [#12](../../issues/12) |
+| [ ] | T13 Undo, completed units, win and loss | T12 | [#13](../../issues/13) |
+| [ ] | T14 Saving | T01 | [#14](../../issues/14) |
+| [ ] | T15 Statistics maths | T01 | [#15](../../issues/15) |
+| | **Stage 3: playable game** | | |
+| [ ] | T16 Board | T04 | [#16](../../issues/16) |
+| [ ] | T17 Keypad and action bar | T01 | [#17](../../issues/17) |
+| [ ] | T18 Game screen 📱 | T06, T09, T13, T14, T15, T16, T17 | [#18](../../issues/18) |
+| [ ] | T19 Timer and pause 📱 | T18 | [#19](../../issues/19) |
+| [ ] | T20 Home screen | T18 | [#20](../../issues/20) |
+| [ ] | T21 End of game 📱 | T20 | [#21](../../issues/21) |
+| | **Stage 4: everything else** | | |
+| [ ] | T22 Settings screen | T18 | [#22](../../issues/22) |
+| [ ] | T23 Statistics screen | T14, T15 | [#23](../../issues/23) |
+| [ ] | T24 Hints | T08, T18 | [#24](../../issues/24) |
+| [ ] | T25 Smart Hints | T24 | [#25](../../issues/25) |
+| [ ] | T26 Animations | T18 | [#26](../../issues/26) |
+| [ ] | T27 Sounds and vibration 📱 | T18 | [#27](../../issues/27) |
+| [ ] | T28 Number-first input | T18 | [#28](../../issues/28) |
+| [ ] | T29 Backup and restore 📱 | T22 | [#29](../../issues/29) |
+| [ ] | T30 Install help 📱 | T03 | [#30](../../issues/30) |
+| [ ] | T31 Final iPhone check 📱 | all | [#31](../../issues/31) |
 
 The game is playable after T21.
 
@@ -157,7 +159,7 @@ countSolutions(grid, limit = 2)
 // core/shuffle.js
 makeRng(seed)                 // () => number in [0, 1)
 shuffle(grid, rng)
-pickPuzzle(pack, level, rng)  // Puzzle
+pickPuzzle(pack, level, rng, recentIds = [])  // Puzzle, id is 'hard-17' (place in the pack)
 // core/rater.js
 nextStep(values, cands)       // { technique, cells, digit|null, eliminations: [[cell, digit]] } or null
 rate(grid)                    // { level, hardest } or null if logic is not enough
@@ -174,9 +176,11 @@ applyHint(game, hint, settings)      // { game, events }
 computeStats(results, { level, period, now })
 ```
 
+`scoredUnits` holds unit numbers 0 to 26, and `26 + digit` for a completed digit.
+
 **Events:** `{type:'placed', cell, digit, points}`, `{type:'mistake', cell}` (only when mistakes are visible), `{type:'unitDone', cells}`, `{type:'digitDone', digit}`, `{type:'fullButWrong'}`, `{type:'won'}`, `{type:'lost'}`.
 
-**Store:** `createStore(storage = localStorage)` returns `loadSettings, saveSettings, loadGame, saveGame(game | null), loadResults, startResult(game), finishResult(game, result), exportAll(), importAll(text)`.
+**Store:** `createStore(storage = localStorage)` returns `loadSettings, saveSettings, loadGame, saveGame(game | null), loadResults, startResult(game), finishResult(game, result, now), exportAll(), importAll(text)`.
 
 **Screen switching:** `createRouter({ root, ctx, load })` returns `go(screen, params)`. `load(name)` gives a promise of the screen module. `main.js` has a list `SCREENS` of built screens; a task that adds a screen adds it there, and any other name shows `js/screens/soon.js`. In the address, `?screen=game&level=hard` opens a screen, and everything except `screen` becomes `params`. All CSS files are linked in `index.html`.
 
@@ -229,6 +233,7 @@ Lines starting with A, B or P are the checks. `npm run verify` reads them from h
 - A3 the page fits an iPhone without sideways scrolling, and double-tap does not zoom
 - B1 changing screens runs the old screen's clean-up once, then mounts the new one with its params
 - B2 the app has no absolute addresses, so it works in a subfolder
+- B3 after two quick changes only the last screen is mounted
 
 **T02 Publish to GitHub Pages** 📱
 - Files: `README.md`
@@ -270,6 +275,7 @@ Lines starting with A, B or P are the checks. `npm run verify` reads them from h
 - B1 100 shuffles keep the number of givens and exactly one solution
 - B2 the same seed gives the same puzzle
 - B3 the puzzle has the asked level and its solution fits its givens
+- B4 recently played puzzles are not picked while others are left
 
 **T07 Difficulty rater, basic**
 - Files: `js/core/rater.js`
@@ -322,6 +328,7 @@ Lines starting with A, B or P are the checks. `npm run verify` reads them from h
 - B3 a cell earns points once, and none while the digit is a duplicate
 - B4 a wrong digit counts as a mistake but sends no `mistake` event while mistakes are hidden, and earns the same points as a right one
 - B5 the game passed in is never changed
+- B6 moves that change nothing leave no undo step
 
 **T13 Undo, completed units, win and loss**
 - Files: `js/core/game.js`
@@ -333,6 +340,7 @@ Lines starting with A, B or P are the checks. `npm run verify` reads them from h
 - B3 a full wrong grid sends `fullButWrong` and the game goes on
 - B4 the third mistake ends the game only when `mistakeLimit` is on
 - B5 a finished game accepts no more moves
+- B6 undoing and placing again quickly earns no extra points
 
 **T14 Saving**
 - Files: `js/store.js`
