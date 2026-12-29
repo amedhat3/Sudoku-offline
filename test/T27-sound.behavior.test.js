@@ -57,4 +57,7 @@ test('T27 B3: phones without vibration or audio work without errors, and hidden 
   const right = await heard(page);
   await enter(page, 3, 2); // wrong, but the player does not know
   assert.equal(await heard(page), right);
+  const checked = await openWithEars(app, t, { game: sampleGame(), settings: { ...SETTINGS, autoCheck: true } });
+  await enter(checked, 3, 2);
+  assert.notEqual(await heard(checked), right, 'a visible mistake has its own sound');
 });

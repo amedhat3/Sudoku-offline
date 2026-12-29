@@ -20,4 +20,7 @@ test('T28 A1: holding a digit locks it and fills the cells tapped after it', asy
   await cell(page, 0).tap();
   assert.equal(await valueAt(page, 0), 5, 'filled cells are only selected');
   await app.shot(page, 'T28-A1-locked');
+  await hold(page, 6);
+  await cell(page, 2).tap();
+  assert.equal(await valueAt(page, 2), 4, 'also the ones the player filled');
 });
