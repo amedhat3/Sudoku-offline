@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { TECHNIQUE_TEXT } from '../js/core/hints.js';
 import { savedData, useApp } from './helpers/app.js';
 import { act, byId } from './helpers/play.js';
 import { SETTINGS, SOLUTION, sampleGame } from './fixtures.js';
@@ -23,6 +24,15 @@ test('T25 A1: Hint names the technique, explains it, marks the cells and waits',
   for (const cell of await marked.all()) {
     const box = await cell.boundingBox();
     assert.ok(box.y + box.height <= top, 'the panel does not cover the marked cells');
+  }
+
+  // Both buttons stay on the screen, also with the longest text and on a small iPhone.
+  const longest = Object.values(TECHNIQUE_TEXT).map((x) => x.why).sort((a, b) => b.length - a.length)[0];
+  await panel.locator('p').evaluate((p, text) => { p.textContent = text; }, longest);
+  for (const size of [{ width: 393, height: 659 }, { width: 375, height: 647 }, { width: 375, height: 728 }]) {
+    await page.setViewportSize(size);
+    const button = await byId(page, 'confirm').boundingBox();
+    assert.ok(button.y + button.height <= size.height, `the button ends at ${button.y + button.height} of ${size.height}`);
   }
 
   await byId(page, 'confirm').tap();
