@@ -41,7 +41,7 @@ Steps for each task:
 | [~] | T03 Offline support 📱 | T02 | [#3](../../issues/3) |
 | | **Stage 2: game logic, no screens** | | |
 | [x] | T04 Grid helpers | T01 | [#4](../../issues/4) |
-| [t] | T05 Solver | T04 | [#5](../../issues/5) |
+| [x] | T05 Solver | T04 | [#5](../../issues/5) |
 | [ ] | T06 Shuffle and pick a puzzle | T05 | [#6](../../issues/6) |
 | [ ] | T07 Difficulty rater, basic | T04 | [#7](../../issues/7) |
 | [ ] | T08 Difficulty rater, advanced | T07 | [#8](../../issues/8) |
