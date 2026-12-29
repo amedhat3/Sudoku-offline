@@ -32,3 +32,18 @@ test('T01 B2: no address in the page starts with / or a host name', () => {
   assert.ok(addresses.length >= 2, 'expected at least one stylesheet and one script');
   for (const a of addresses) assert.doesNotMatch(a, /^(\/|[a-z]+:)/i, a);
 });
+
+test('T01 B3: after two quick changes only the last screen is mounted', async () => {
+  const { createRouter } = await import('../js/router.js');
+  const mounted = [];
+  const wait = { slow: 30, fast: 1 };
+  const go = createRouter({
+    root: { dataset: {}, replaceChildren() {} }, ctx: {},
+    load: async (name) => {
+      await new Promise((done) => setTimeout(done, wait[name]));
+      return { mount: () => { mounted.push(name); } };
+    },
+  });
+  await Promise.all([go('slow'), go('fast')]);
+  assert.deepEqual(mounted, ['fast']);
+});

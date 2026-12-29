@@ -21,7 +21,7 @@ test('T01 A2: an unknown screen says "Coming soon" and leads back home', async (
 });
 
 test('T01 A3: the page fits an iPhone and does not zoom on double-tap', async (t) => {
-  const page = await app.open(t);
+  const page = await app.open(t, '', { viewport: { width: 320, height: 568 } });
   await page.waitForSelector('#app[data-screen="home"]');
   const look = await page.evaluate(() => ({
     // Not innerWidth: a phone zooms out to fit a wide page, which would hide the problem.
