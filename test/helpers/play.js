@@ -14,3 +14,14 @@ export const valueAt = async (page, i) => Number(await cell(page, i).getAttribut
 export const almostDone = (empty, changes = {}) => sampleGame({
   values: [...SOLUTION].map((c, i) => (empty.includes(i) ? 0 : Number(c))), ...changes,
 });
+
+// Presses a digit for longer than a tap.
+export async function hold(page, digit) {
+  const button = page.locator(`[data-digit="${digit}"]`);
+  await button.dispatchEvent('pointerdown');
+  await page.waitForTimeout(550);
+  await button.dispatchEvent('pointerup');
+  await button.dispatchEvent('click');
+}
+export const lockedDigits = (page) =>
+  page.$$eval('[data-digit][data-state~="locked"]', (list) => list.map((e) => e.dataset.digit).join(' '));
