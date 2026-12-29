@@ -53,7 +53,7 @@ Steps for each task:
 | [x] | T14 Saving | T01 | [#14](../../issues/14) |
 | [x] | T15 Statistics maths | T01 | [#15](../../issues/15) |
 | | **Stage 3: playable game** | | |
-| [ ] | T16 Board | T04 | [#16](../../issues/16) |
+| [t] | T16 Board | T04 | [#16](../../issues/16) |
 | [ ] | T17 Keypad and action bar | T01 | [#17](../../issues/17) |
 | [ ] | T18 Game screen 📱 | T06, T09, T13, T14, T15, T16, T17 | [#18](../../issues/18) |
 | [ ] | T19 Timer and pause 📱 | T18 | [#19](../../issues/19) |
