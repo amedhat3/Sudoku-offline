@@ -30,3 +30,6 @@
 }
 .setting input:checked { background: var(--accent); }
 .setting input:checked::before { translate: 20px 0; }
+
+.backup { display: grid; gap: 12px; padding: 14px; }
+.backup p { font-size: 15px; }

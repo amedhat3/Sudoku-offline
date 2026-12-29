@@ -1,3 +1,4 @@
+import { exportBackup, importBackup } from '../ui/backup.js';
 import { ICONS } from '../ui/icons.js';
 import { tabs } from '../ui/tabs.js';
 
@@ -35,7 +36,7 @@ const row = (settings) => ([name, [title, text]]) => `
     <input type="checkbox" role="switch" data-setting="${name}"${settings[name] ? ' checked' : ''}>
   </label>`;
 
-export function mount(root, { store, settings }, { from }) {
+export function mount(root, { store, settings, go }, { from }) {
   const inGame = from === 'game';
   root.innerHTML = `
     <header class="bar">
@@ -44,8 +45,22 @@ export function mount(root, { store, settings }, { from }) {
     </header>
     <div class="settings">${Object.entries(GROUPS).map(([title, group]) => `
       <h3>${title}</h3><section class="card">${Object.entries(group).map(row(settings)).join('')}</section>`).join('')}
+      <h3>Backup</h3>
+      <section class="card backup">
+        <p class="soft">Your games are only on this phone. Save a copy in Files or send it to a new phone.</p>
+        <div class="choices">
+          <button class="button quiet" data-testid="import">Import</button>
+          <button class="button quiet" data-testid="export">Export</button>
+        </div>
+      </section>
     </div>
     ${inGame ? '' : tabs('settings')}`;
+
+  root.querySelector('[data-testid="export"]').addEventListener('click', () => exportBackup(store));
+  root.querySelector('[data-testid="import"]').addEventListener('click', () => importBackup(root, store, () => {
+    Object.assign(settings, store.loadSettings());
+    go('settings', { from });
+  }));
 
   root.addEventListener('change', save);
   function save({ target }) {

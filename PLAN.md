@@ -67,7 +67,7 @@ Steps for each task:
 | [x] | T26 Animations | T18 | [#26](../../issues/26) |
 | [~] | T27 Sounds and vibration 📱 | T18 | [#27](../../issues/27) |
 | [x] | T28 Number-first input | T18 | [#28](../../issues/28) |
-| [t] | T29 Backup and restore 📱 | T22 | [#29](../../issues/29) |
+| [~] | T29 Backup and restore 📱 | T22 | [#29](../../issues/29) |
 | [ ] | T30 Install help 📱 | T03 | [#30](../../issues/30) |
 | [ ] | T31 Final iPhone check 📱 | all | [#31](../../issues/31) |
 
@@ -207,7 +207,7 @@ createKeypad({ onDigit, onDigitHold, onAction })
 | Settings | `data-setting="autoCheck"` on the checkbox |
 | Statistics | `data-stat="winRate"`, `data-period="week"`, `data-level="hard"` |
 | Effects | animations named `wave`, `pulse` and `points` |
-| Anything else | `data-testid`: `toast score time mistakes pause pause-panel resume end-panel hint-panel confirm cancel new-game again wrong-panel keep-looking confirm-panel install-help offline-ready export import reset` |
+| Anything else | `data-testid`: `toast score time mistakes pause pause-panel resume end-panel hint-panel confirm cancel new-game again wrong-panel keep-looking confirm-panel message-panel close install-help offline-ready export import reset` |
 
 ## Tasks
 
