@@ -18,5 +18,11 @@ test('T32 A1: the home screen shows the new line and the old one is gone', async
   const [level, tabs] = await page.evaluate(() => [
     document.querySelector('[data-level="master"]').getBoundingClientRect().bottom, document.querySelector('nav').getBoundingClientRect().top]);
   assert.ok(level <= tabs, `the last level ends at ${level}, the tabs start at ${tabs}`);
+  for (const width of [375, 393, 440]) {
+    await page.setViewportSize({ width, height: 647 });
+    const { height } = await page.getByText('No ads').boundingBox();
+    assert.ok(height < 30, `at ${width} the line breaks`);
+  }
+  await page.setViewportSize({ width: 375, height: 647 });
   await app.shot(page, 'T32-A1-home');
 });
