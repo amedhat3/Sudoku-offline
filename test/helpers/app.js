@@ -41,3 +41,12 @@ export function useApp({ root } = {}) {
     shot: (page, name) => page.screenshot({ path: `test-output/${name}.png` }),
   };
 }
+
+// Repeats a check in the page, which may be async, until it is true.
+export async function until(page, check, arg) {
+  const end = Date.now() + 3000;
+  while (!(await page.evaluate(check, arg))) {
+    if (Date.now() > end) throw new Error(`still not true after 3 seconds: ${check}`);
+    await new Promise((done) => setTimeout(done, 50));
+  }
+}

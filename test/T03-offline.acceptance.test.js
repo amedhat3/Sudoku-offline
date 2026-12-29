@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { useApp } from './helpers/app.js';
+import { until, useApp } from './helpers/app.js';
 
 // A copy of the app, so that a test can publish an "update".
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'offline-'));
@@ -16,7 +16,7 @@ const app = useApp({ root });
 
 const home = (page) => page.waitForSelector('#app[data-screen="home"]');
 const caches = (page) => page.evaluate(() => window.caches.keys());
-const saved = (page) => page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration())?.active?.state === 'activated');
+const saved = (page) => until(page, async () => (await navigator.serviceWorker.getRegistration())?.active?.state === 'activated');
 
 test('T03 A1: after one visit the app opens with the network off', async (t) => {
   const page = await app.open(t);
@@ -45,7 +45,7 @@ test('T03 A2: an update arrives on the next visits and the old cache is gone', a
   await page.reload();
   await home(page);
   assert.doesNotMatch(await page.innerText('#app'), /Sudoku 2/);
-  await page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration())?.waiting);
+  await until(page, async () => Boolean((await navigator.serviceWorker.getRegistration())?.waiting));
 
   await page.reload();
   await page.getByText('Offline Sudoku 2').waitFor();
