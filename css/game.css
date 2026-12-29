@@ -2,12 +2,17 @@
 .icon { display: grid; place-items: center; width: 48px; height: 48px; color: var(--accent); }
 .score { font-size: 24px; font-variant-numeric: tabular-nums; }
 
-.facts { display: flex; justify-content: space-between; padding: 4px 14px 10px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.facts { display: flex; align-items: center; gap: 22px; padding: 4px 8px 10px 14px; color: var(--soft); font-variant-numeric: tabular-nums; }
 .facts > div { display: grid; }
-.facts > div:not(:first-child):not(:last-child) { text-align: center; }
-.facts > div:last-child { text-align: right; }
+.facts > div:not(:first-child) { text-align: center; }
+.facts .time { min-width: 58px; margin-left: auto; padding-right: 4px; text-align: right; }
 .facts small { font-size: 13px; }
 .facts span { color: var(--ink); font-weight: 600; }
 
 #app[data-screen="game"] .board { width: calc(100% - 12px); margin: 0 auto; }
 #app[data-screen="game"] .keypad { margin: auto 0; padding: 14px 8px; }
+
+.pause { width: 44px; height: 44px; border-radius: 50%; background: var(--tint); }
+.facts .pause { margin-left: -10px; }
+.facts:not(:has(.time:not([hidden]))) .pause { margin-left: auto; }
+.board.covered .cell { visibility: hidden; }

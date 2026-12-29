@@ -1,0 +1,18 @@
+.panel {
+  width: min(360px, calc(100vw - 40px));
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  padding: 28px 22px 22px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--ink);
+  text-align: center;
+}
+.panel[open] { display: grid; gap: 14px; }
+.panel h2 { font-size: 26px; }
+.panel::backdrop { background: rgb(32 48 47 / 0.55); }
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 6px 0; }
+.pairs div { display: grid; }
+.pairs small { color: var(--soft); }
+.pairs b { font-size: 21px; font-variant-numeric: tabular-nums; }

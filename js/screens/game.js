@@ -4,11 +4,15 @@ import { makeRng, pickPuzzle } from '../core/shuffle.js';
 import { computeStats } from '../core/stats.js';
 import { PACK } from '../data/puzzles.js';
 import { createBoard } from '../ui/board.js';
-import { LEVELS, number } from '../ui/format.js';
+import { LEVELS, clock, number } from '../ui/format.js';
 import { ICONS } from '../ui/icons.js';
 import { createKeypad } from '../ui/keypad.js';
+import { openPanel } from '../ui/panel.js';
+import { createTimer } from '../ui/timer.js';
+import { createWakeLock } from '../ui/wake-lock.js';
 
 const HINTS_PER_GAME = 3;
+const SAVE_EVERY = 5; // seconds, in case iOS closes the app without warning
 const RECENT = 150; // puzzles that are not picked again yet
 
 function startGame(store, level) {
@@ -35,12 +39,14 @@ export function mount(root, ctx, params) {
     <header class="bar">
       <button class="icon" data-go="home" aria-label="Back">${ICONS.back}</button>
       <strong class="score" data-testid="score"></strong>
-      <button class="icon" data-go="settings" aria-label="Settings">${ICONS.gear}</button>
+      <button class="icon" data-go="settings" aria-label="Settings">${ICONS.settings}</button>
     </header>
     <div class="facts">
       <div><small>Best this month</small><span>${best ? number(best) : '–'}</span></div>
       <div><small>Level</small><span>${LEVELS[game.level]}</span></div>
       <div data-testid="mistakes"><small>Mistakes</small><span></span></div>
+      <div class="time"><small>Time</small><span data-testid="time"></span></div>
+      <button class="icon pause" data-testid="pause" aria-label="Pause">${ICONS.pause}</button>
     </div>`;
   const byId = (id) => root.querySelector(`[data-testid="${id}"]`);
 
@@ -74,6 +80,54 @@ export function mount(root, ctx, params) {
     if (name === 'notes') { notesOn = !notesOn; render(); }
   }
 
+  // Time, pause and keeping the screen on.
+  const wakeLock = createWakeLock();
+  const timer = createTimer(() => {
+    game = { ...game, elapsed: game.elapsed + 1 };
+    byId('time').textContent = clock(game.elapsed);
+    if (game.elapsed % SAVE_EVERY === 0) store.saveGame(game);
+  });
+  let paused = false;
+
+  function run() {
+    paused = false;
+    board.el.classList.remove('covered');
+    timer.start();
+    if (!settings.autoLock) wakeLock.on();
+  }
+
+  function halt() {
+    timer.stop();
+    wakeLock.off();
+    store.saveGame(game);
+  }
+
+  function pause() {
+    if (paused || game.status !== 'playing') return;
+    paused = true;
+    halt();
+    board.el.classList.add('covered');
+    const time = settings.timer ? `<div><small>Time</small><b>${clock(game.elapsed)}</b></div>` : '';
+    openPanel(root, {
+      testid: 'pause-panel', title: 'Paused',
+      html: `<div class="pairs">${time}<div><small>Level</small><b>${LEVELS[game.level]}</b></div></div>`,
+      buttons: [{ text: 'Resume', testid: 'resume', onTap: run }],
+    });
+  }
+
+  const onHide = () => { if (document.hidden) pause(); };
+  byId('pause').addEventListener('click', pause);
+  document.addEventListener('visibilitychange', onHide);
+  window.addEventListener('pagehide', pause);
+
+  byId('time').textContent = clock(game.elapsed);
+  root.querySelector('.time').hidden = !settings.timer;
   render();
-  return undefined;
+  run();
+
+  return () => {
+    if (game.status === 'playing') halt();
+    document.removeEventListener('visibilitychange', onHide);
+    window.removeEventListener('pagehide', pause);
+  };
 }
