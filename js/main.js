@@ -2,11 +2,12 @@ import { setUpOffline } from './offline.js';
 import { createRouter } from './router.js';
 import * as game from './screens/game.js';
 import * as home from './screens/home.js';
+import * as settings from './screens/settings.js';
 import * as soon from './screens/soon.js';
 import { createStore } from './store.js';
 
 // All screens load at start, so an update in the background never mixes with a running game.
-const SCREENS = { home, game };
+const SCREENS = { home, game, settings };
 
 const root = document.querySelector('#app');
 const store = createStore();
