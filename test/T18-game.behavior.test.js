@@ -45,7 +45,7 @@ test('T18 B3: the game is saved after every move', async (t) => {
 });
 
 test('T18 B4: the whole game fits without scrolling, from the iPhone SE on', async (t) => {
-  const page = await open(t, { game: sampleGame(), settings: { ...SETTINGS, mistakeLimit: true } });
+  const page = await open(t, { game: sampleGame({ elapsed: 3760 }), settings: { ...SETTINGS, mistakeLimit: true } });
   // The space inside the safe areas, from the Home Screen and in Safari.
   for (const [width, height] of [[375, 647], [375, 553], [375, 728], [375, 629], [393, 759], [393, 659], [440, 860]]) {
     await page.setViewportSize({ width, height });
@@ -54,5 +54,10 @@ test('T18 B4: the whole game fits without scrolling, from the iPhone SE on', asy
       document.querySelector('[data-cell]').getBoundingClientRect().width]);
     assert.ok(content <= height && digits <= height, `${width} x ${height}: ${content} high`);
     assert.ok(cellSize >= 32, `${width} x ${height}: cells of ${cellSize}`);
+    const labels = await page.$$eval('.facts small', (list) => list.map((e) => e.getBoundingClientRect().height));
+    assert.ok(Math.max(...labels) < 24, `${width} x ${height}: a label takes two lines`);
+    const pause = await byId(page, 'pause').boundingBox();
+    assert.equal(Math.round(pause.width), Math.round(pause.height), `${width} x ${height}: the pause button is round`);
+    assert.ok(pause.x + pause.width <= width, `${width} x ${height}: the pause button is cut off`);
   }
 });
