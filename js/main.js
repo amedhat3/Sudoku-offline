@@ -1,13 +1,17 @@
 import { setUpOffline } from './offline.js';
 import { createRouter } from './router.js';
+import * as game from './screens/game.js';
+import * as home from './screens/home.js';
+import * as soon from './screens/soon.js';
 import { createStore } from './store.js';
 
-const SCREENS = ['home', 'game'];
+// All screens load at start, so an update in the background never mixes with a running game.
+const SCREENS = { home, game };
 
 const root = document.querySelector('#app');
 const store = createStore();
 const ctx = { store, settings: store.loadSettings(), fx: { sound() {}, haptic() {} } };
-const load = (name) => import(`./screens/${SCREENS.includes(name) ? name : 'soon'}.js`);
+const load = async (name) => (Object.hasOwn(SCREENS, name) ? SCREENS[name] : soon);
 ctx.go = createRouter({ root, ctx, load });
 
 document.addEventListener('click', (e) => {

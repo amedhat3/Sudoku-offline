@@ -182,7 +182,7 @@ computeStats(results, { level, period, now })
 
 **Store:** `createStore(storage = localStorage)` returns `loadSettings, saveSettings, loadGame, saveGame(game | null), loadResults, startResult(game), finishResult(game, result, now), clearResults(), exportAll(), readBackup(text), importAll(text)`. The last two return `{ ok, games }` or `{ ok: false, error }`.
 
-**Screen switching:** `createRouter({ root, ctx, load })` returns `go(screen, params)`. `load(name)` gives a promise of the screen module. `main.js` has a list `SCREENS` of built screens; a task that adds a screen adds it there, and any other name shows `js/screens/soon.js`. In the address, `?screen=game&level=hard` opens a screen, and everything except `screen` becomes `params`. All CSS files are linked in `index.html`.
+**Screen switching:** `createRouter({ root, ctx, load })` returns `go(screen, params)`. `load(name)` gives a promise of the screen module. `main.js` imports every built screen at start and lists it in `SCREENS`, so that an update in the background never mixes with a running game. A task that adds a screen adds it there. Any other name shows `js/screens/soon.js`. In the address, `?screen=game&level=hard` opens a screen, and everything except `screen` becomes `params`. All CSS files are linked in `index.html`.
 
 **Screens:** each exports `mount(root, ctx, params)` and returns a clean-up function. `ctx = { store, settings, go(screen, params), fx }`, where `fx.sound(name)` and `fx.haptic()` do nothing until T27.
 

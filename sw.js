@@ -8,6 +8,9 @@ self.addEventListener('install', (event) => {
   // addAll keeps all files or none. "reload" skips the browser cache, which could hold old files.
   event.waitUntil(caches.open(CACHE).then((cache) =>
     cache.addAll(self.APP_FILES.map((file) => new Request(file, { cache: 'reload' })))));
+  // Take over as soon as possible. A running game does not notice, because main.js has loaded
+  // every screen already. The next start shows the new version.
+  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
@@ -17,11 +20,6 @@ self.addEventListener('activate', (event) => {
     }
     await self.clients.claim();
   })());
-});
-
-// A new version waits until the page asks for it at start-up, so it never changes a running game.
-self.addEventListener('message', (event) => {
-  if (event.data === 'use-new-version') self.skipWaiting();
 });
 
 self.addEventListener('fetch', (event) => {
