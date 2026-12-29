@@ -8,9 +8,10 @@ import { startServer } from '../../tools/serve.mjs';
 
 const { chromium, devices } = createRequire(import.meta.url)('playwright');
 
-export function useApp() {
+// root: serve another folder, for tests that change files.
+export function useApp({ root } = {}) {
   let server, browser;
-  before(async () => { server = await startServer(); browser = await chromium.launch(); });
+  before(async () => { server = await startServer({ root }); browser = await chromium.launch(); });
   after(async () => { await browser?.close(); await server?.close(); });
 
   return {
@@ -19,7 +20,7 @@ export function useApp() {
       const { defaultBrowserType, ...iphone } = devices['iPhone 15'];
       const context = await browser.newContext({ ...iphone, ...options });
       const page = await context.newPage();
-      page.setDefaultTimeout(5000);
+      page.setDefaultTimeout(3000);
       const errors = [];
       page.on('pageerror', (e) => errors.push(e.message));
       page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
