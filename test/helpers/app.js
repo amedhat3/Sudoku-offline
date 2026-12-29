@@ -16,9 +16,15 @@ export function useApp({ root } = {}) {
 
   return {
     // The test fails if the page logs an error, unless allowErrors is set.
-    async open(t, address = '', { allowErrors = false, ...options } = {}) {
+    // storage: { settings, game, results } is on the phone before the first visit.
+    async open(t, address = '', { allowErrors = false, storage = {}, ...options } = {}) {
       const { defaultBrowserType, ...iphone } = devices['iPhone 15'];
       const context = await browser.newContext({ ...iphone, ...options });
+      await context.addInitScript((data) => {
+        if (sessionStorage.getItem('seeded')) return; // keep what the app saved after a reload
+        sessionStorage.setItem('seeded', '1');
+        for (const [name, value] of Object.entries(data)) localStorage.setItem(`sudoku.v1.${name}`, JSON.stringify(value));
+      }, storage);
       const page = await context.newPage();
       page.setDefaultTimeout(3000);
       const errors = [];
@@ -50,3 +56,7 @@ export async function until(page, check, arg) {
     await new Promise((done) => setTimeout(done, 50));
   }
 }
+
+// What the app has saved on the phone.
+export const savedData = (page, name) =>
+  page.evaluate((key) => JSON.parse(localStorage.getItem(key)), `sudoku.v1.${name}`);
