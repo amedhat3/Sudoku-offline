@@ -7,6 +7,7 @@ import { PACK } from '../data/puzzles.js';
 import { createBoard } from '../ui/board.js';
 import { showEnd, showNotRight } from '../ui/end-panel.js';
 import { LEVELS, clock, number } from '../ui/format.js';
+import { openHintPanel } from '../ui/hint-panel.js';
 import { ICONS } from '../ui/icons.js';
 import { createKeypad } from '../ui/keypad.js';
 import { openPanel } from '../ui/panel.js';
@@ -36,6 +37,7 @@ export function mount(root, ctx, params) {
   let selected = null;
   let notesOn = false;
   let highlight = []; // cells marked by a hint
+  let closeHint = null; // set while the Smart Hint panel is open
 
   const before = computeStats(store.loadResults(), { level: game.level });
   const best = before.bestScore.month;
@@ -54,7 +56,7 @@ export function mount(root, ctx, params) {
     </div>`;
   const byId = (id) => root.querySelector(`[data-testid="${id}"]`);
 
-  const board = createBoard({ onCell(cell) { selected = cell; highlight = []; render(); } });
+  const board = createBoard({ onCell(cell) { closeHint?.(); selected = cell; highlight = []; render(); } });
   const keypad = createKeypad({ onDigit: enterDigit, onDigitHold() {}, onAction });
   root.append(board.el, keypad.el);
 
@@ -91,22 +93,43 @@ export function mount(root, ctx, params) {
   }
 
   function useHint(hint) {
-    const again = hint.kind === 'wrong' && highlight.includes(hint.cell); // already pointed out
-    if (!again) {
+    if (game.hintsUsed >= HINTS_PER_GAME) return;
+    if (hint.kind === 'wrong') {
+      // Pointing to the same digit again is free.
+      if (!highlight.includes(hint.cell)) play(applyHint(game, hint, settings));
+      showToast(root, 'This digit does not belong here');
+      show(hint);
+    } else {
       selected = hint.cell;
       play(applyHint(game, hint, settings));
     }
-    if (hint.kind === 'wrong' && game.hintsUsed) {
-      highlight = hint.highlight;
-      render();
-      showToast(root, hint.text);
-    }
+  }
+
+  function show(hint) {
+    selected = hint.cell;
+    highlight = hint.highlight;
+    render();
+  }
+
+  // Smart Hints explain first. The panel takes the place of the keypad, so the board stays visible.
+  function explain(hint) {
+    if (hint.kind === 'place') show(hint);
+    keypad.el.hidden = true;
+    closeHint = openHintPanel(root, {
+      hint,
+      onApply() { useHint(hint); },
+      onClose() { closeHint = null; keypad.el.hidden = false; highlight = []; render(); },
+    });
   }
 
   function onAction(name) {
     if (name === 'undo') play(undo(game));
     if (name === 'erase' && selected !== null) play(erase(game, selected));
-    if (name === 'hint') useHint(getHint(game, selected));
+    if (name === 'hint' && game.hintsUsed < HINTS_PER_GAME) {
+      const hint = getHint(game, selected);
+      if (settings.smartHints) explain(hint);
+      else useHint(hint);
+    }
     if (name === 'notes') { notesOn = !notesOn; render(); }
   }
 

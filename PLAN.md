@@ -63,7 +63,7 @@ Steps for each task:
 | [x] | T22 Settings screen | T18 | [#22](../../issues/22) |
 | [x] | T23 Statistics screen | T14, T15 | [#23](../../issues/23) |
 | [x] | T24 Hints | T08, T18 | [#24](../../issues/24) |
-| [t] | T25 Smart Hints | T24 | [#25](../../issues/25) |
+| [x] | T25 Smart Hints | T24 | [#25](../../issues/25) |
 | [ ] | T26 Animations | T18 | [#26](../../issues/26) |
 | [ ] | T27 Sounds and vibration 📱 | T18 | [#27](../../issues/27) |
 | [ ] | T28 Number-first input | T18 | [#28](../../issues/28) |
@@ -170,7 +170,7 @@ newGame(puzzle, now)
 place(game, cell, digit, settings)   toggleNote(game, cell, digit)
 erase(game, cell)                    undo(game)
 // core/hints.js
-getHint(game, selected)       // { kind: 'place' | 'wrong', cell, digit, technique, text, highlight: [cells] }
+getHint(game, selected)       // { kind: 'place' | 'wrong', cell, digit, technique, title, text, highlight: [cells] }
 applyHint(game, hint, settings)      // { game, events }
 // core/stats.js
 computeStats(results, { level, period, now })

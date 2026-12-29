@@ -1,0 +1,3 @@
+.hint-panel { display: grid; gap: 10px; margin: auto 12px; padding: 18px; border-radius: 20px; background: var(--card); box-shadow: 0 1px 0 var(--line); }
+.hint-panel p { font-size: 16px; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
