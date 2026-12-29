@@ -30,8 +30,8 @@ test('T03 A1: after one visit the app opens with the network off', async (t) => 
   await page.getByText('Coming soon').waitFor();
 });
 
-test('T03 A2: an update arrives on the next visits and the old cache is gone', async (t) => {
-  const page = await app.open(t);
+test('T03 A2: an update waits for the next start, and then the old cache is gone', async (t) => {
+  let page = await app.open(t);
   await home(page);
   await saved(page);
   const [before] = await caches(page);
@@ -41,16 +41,23 @@ test('T03 A2: an update arrives on the next visits and the old cache is gone', a
   fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replaceAll('Offline Sudoku', 'Offline Sudoku 2'));
   assert.equal(spawnSync('node', ['tools/precache.mjs'], { cwd: root }).status, 0);
 
-  // This visit still shows the saved version and loads the update in the background.
+  // This visit still runs the saved version, also after the update has arrived.
   await page.reload();
   await home(page);
+  await until(page, async (old) => (await window.caches.keys()).some((k) => k.startsWith('offline-sudoku-') && k !== old), before);
   assert.doesNotMatch(await page.innerText('#app'), /Sudoku 2/);
-  await until(page, async () => Boolean((await navigator.serviceWorker.getRegistration())?.waiting));
+  await page.tap('[data-level="easy"]');
+  await page.waitForSelector('#app[data-screen="game"]');
 
+  // Close the app and open it again.
+  const context = page.context();
+  const address = page.url().split('?')[0];
+  await page.close();
+  page = await context.newPage();
+  await page.goto(address);
+  await until(page, async (old) => !(await window.caches.has(old)), before);
   await page.reload();
-  await page.getByText('Offline Sudoku 2').waitFor();
-  const now = await caches(page);
-  assert.ok(!now.includes(before), 'old version is removed');
-  assert.equal(now.length, 2);
-  assert.ok(now.includes('some-other-app'), 'caches of other apps are left alone');
+  await page.getByText('Offline Sudoku 2').waitFor({ timeout: 3000 });
+  assert.equal((await caches(page)).length, 2);
+  assert.ok((await caches(page)).includes('some-other-app'), 'caches of other apps are left alone');
 });
