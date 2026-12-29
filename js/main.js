@@ -7,7 +7,7 @@ import * as soon from './screens/soon.js';
 import * as stats from './screens/stats.js';
 import { createStore } from './store.js';
 
-// All screens load at start, so an update in the background never mixes with a running game.
+// All screens load at start, so changing screens never waits for a file.
 const SCREENS = { home, game, settings, stats };
 
 const root = document.querySelector('#app');

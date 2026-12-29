@@ -8,11 +8,10 @@ self.addEventListener('install', (event) => {
   // addAll keeps all files or none. "reload" skips the browser cache, which could hold old files.
   event.waitUntil(caches.open(CACHE).then((cache) =>
     cache.addAll(self.APP_FILES.map((file) => new Request(file, { cache: 'reload' })))));
-  // Take over as soon as possible. A running game does not notice, because main.js has loaded
-  // every screen already. The next start shows the new version.
-  self.skipWaiting();
 });
 
+// An update waits here until the app is closed, which is what browsers do by default. Never call
+// skipWaiting(): it deletes the old files while a page may still be loading them, and that page stays blank.
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     for (const name of await caches.keys()) {
