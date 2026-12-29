@@ -37,8 +37,8 @@ Steps for each task:
 | | **Stage 1: online and offline-capable** | | |
 | [x] | T00 Test setup | none | |
 | [x] | T01 App shell | T00 | [#1](../../issues/1) |
-| [~] | T02 Publish to GitHub Pages 📱 | T01 | [#2](../../issues/2) |
-| [~] | T03 Offline support 📱 | T02 | [#3](../../issues/3) |
+| [x] | T02 Publish to GitHub Pages 📱 | T01 | [#2](../../issues/2) |
+| [x] | T03 Offline support 📱 | T02 | [#3](../../issues/3) |
 | | **Stage 2: game logic, no screens** | | |
 | [x] | T04 Grid helpers | T01 | [#4](../../issues/4) |
 | [x] | T05 Solver | T04 | [#5](../../issues/5) |
@@ -55,21 +55,21 @@ Steps for each task:
 | | **Stage 3: playable game** | | |
 | [x] | T16 Board | T04 | [#16](../../issues/16) |
 | [x] | T17 Keypad and action bar | T01 | [#17](../../issues/17) |
-| [~] | T18 Game screen 📱 | T06, T09, T13, T14, T15, T16, T17 | [#18](../../issues/18) |
-| [~] | T19 Timer and pause 📱 | T18 | [#19](../../issues/19) |
+| [x] | T18 Game screen 📱 | T06, T09, T13, T14, T15, T16, T17 | [#18](../../issues/18) |
+| [x] | T19 Timer and pause 📱 | T18 | [#19](../../issues/19) |
 | [x] | T20 Home screen | T18 | [#20](../../issues/20) |
-| [~] | T21 End of game 📱 | T20 | [#21](../../issues/21) |
+| [x] | T21 End of game 📱 | T20 | [#21](../../issues/21) |
 | | **Stage 4: everything else** | | |
 | [x] | T22 Settings screen | T18 | [#22](../../issues/22) |
 | [x] | T23 Statistics screen | T14, T15 | [#23](../../issues/23) |
 | [x] | T24 Hints | T08, T18 | [#24](../../issues/24) |
 | [x] | T25 Smart Hints | T24 | [#25](../../issues/25) |
 | [x] | T26 Animations | T18 | [#26](../../issues/26) |
-| [~] | T27 Sounds and vibration 📱 | T18 | [#27](../../issues/27) |
+| [x] | T27 Sounds and vibration 📱 | T18 | [#27](../../issues/27) |
 | [x] | T28 Number-first input | T18 | [#28](../../issues/28) |
-| [~] | T29 Backup and restore 📱 | T22 | [#29](../../issues/29) |
-| [~] | T30 Install help 📱 | T03 | [#30](../../issues/30) |
-| [~] | T31 Final iPhone check 📱 | all | [#31](../../issues/31) |
+| [x] | T29 Backup and restore 📱 | T22 | [#29](../../issues/29) |
+| [x] | T30 Install help 📱 | T03 | [#30](../../issues/30) |
+| [x] | T31 Final iPhone check 📱 | all | [#31](../../issues/31) |
 | [x] | T32 New line on the home screen | T20 | [#32](../../issues/32) |
 
 The game is playable after T21.
