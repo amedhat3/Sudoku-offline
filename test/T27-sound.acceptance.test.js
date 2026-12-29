@@ -9,8 +9,8 @@ const app = useApp();
 
 test('T27 A1: a digit, a note, a unit, a win and a loss each have their own sound', async (t) => {
   const sounds = {};
-  const page = await openWithEars(app, t, { game: almostDone([2, 11, 12]) });
-  await enter(page, 12, 1); // a given cell: nothing happens
+  const page = await openWithEars(app, t, { game: almostDone([2, 11]) });
+  await enter(page, 0, 4); // a given cell: nothing happens
   assert.equal(await heard(page), '');
   await act(page, 'notes');
   await enter(page, 11, 2);
