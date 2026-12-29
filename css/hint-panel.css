@@ -1,3 +1,9 @@
-.hint-panel { display: grid; gap: 10px; margin: auto 12px; padding: 18px; border-radius: 20px; background: var(--card); box-shadow: 0 1px 0 var(--line); }
-.hint-panel p { font-size: 16px; }
-.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+.hint-panel { display: grid; gap: 8px; margin: auto 8px; padding: 14px 16px; border-radius: 20px; background: var(--card); box-shadow: 0 1px 0 var(--line); }
+.hint-panel p { font-size: 15px; line-height: 1.35; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 2px; }
+
+/* Small screens: the facts make room for the explanation. */
+@media (max-height: 760px) {
+  #app:has(.hint-panel) .facts { display: none; }
+  .hint-panel .button { min-height: 46px; }
+}
