@@ -4,10 +4,11 @@ import * as game from './screens/game.js';
 import * as home from './screens/home.js';
 import * as settings from './screens/settings.js';
 import * as soon from './screens/soon.js';
+import * as stats from './screens/stats.js';
 import { createStore } from './store.js';
 
 // All screens load at start, so an update in the background never mixes with a running game.
-const SCREENS = { home, game, settings };
+const SCREENS = { home, game, settings, stats };
 
 const root = document.querySelector('#app');
 const store = createStore();
