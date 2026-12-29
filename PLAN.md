@@ -49,7 +49,7 @@ Steps for each task:
 | [t] | T10 Puzzle pack: Hard, Expert, Master | T08, T09 | [#10](../../issues/10) |
 | [x] | T11 Scoring | T01 | [#11](../../issues/11) |
 | [x] | T12 Moves: place, erase, notes | T04, T11 | [#12](../../issues/12) |
-| [ ] | T13 Undo, completed units, win and loss | T12 | [#13](../../issues/13) |
+| [t] | T13 Undo, completed units, win and loss | T12 | [#13](../../issues/13) |
 | [ ] | T14 Saving | T01 | [#14](../../issues/14) |
 | [ ] | T15 Statistics maths | T01 | [#15](../../issues/15) |
 | | **Stage 3: playable game** | | |
