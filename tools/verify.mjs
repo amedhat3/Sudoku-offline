@@ -31,7 +31,7 @@ const checksOf = (id) => (sections[id]?.checks ?? []).map(([, key, text]) => ({ 
 async function runTests(files) {
   const results = [];
   if (!files.length) return results;
-  const stream = run({ files, concurrency: true, timeout: 300_000 });
+  const stream = run({ files, concurrency: true, timeout: 60_000 });
   const add = (ok) => (e) => results.push({
     ok, name: e.name, file: path.basename(e.file ?? e.name), skipped: e.skip !== undefined || e.todo !== undefined,
     message: String(e.details?.error?.cause?.message ?? e.details?.error?.message ?? '').split('\n')[0],
