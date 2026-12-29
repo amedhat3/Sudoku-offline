@@ -2,18 +2,18 @@
 .icon { display: grid; place-items: center; width: 48px; height: 48px; color: var(--accent); }
 .score { font-size: 24px; font-variant-numeric: tabular-nums; }
 
-.facts { display: flex; align-items: center; gap: 22px; padding: 4px 8px 10px 14px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.facts { display: flex; align-items: center; gap: 12px; padding: 4px 8px 10px 14px; color: var(--soft); font-variant-numeric: tabular-nums; }
 .facts > div { display: grid; }
 .facts > div:not(:first-child) { text-align: center; }
 .facts .time { min-width: 58px; margin-left: auto; padding-right: 4px; text-align: right; }
-.facts small { font-size: 13px; }
+.facts small { font-size: 13px; white-space: nowrap; }
 .facts span { color: var(--ink); font-weight: 600; }
 
 #app[data-screen="game"] .board { width: calc(100% - 12px); margin: 0 auto; }
 #app[data-screen="game"] .keypad { margin: auto 0; padding: 14px 8px; }
 
-.pause { width: 44px; height: 44px; border-radius: 50%; background: var(--tint); }
-.facts .pause { margin-left: -10px; }
+.pause { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--tint); }
+.facts .pause { margin-left: 0; }
 .facts:not(:has(.time:not([hidden]))) .pause { margin-left: auto; }
 .board.covered .cell { visibility: hidden; }
 
@@ -31,4 +31,17 @@
   font-weight: 600;
   text-align: center;
   pointer-events: none;
+}
+
+/* Small iPhones: tighter rows, and a smaller board if that is still not enough. */
+@media (max-height: 660px) {
+  #app[data-screen="game"] .bar { min-height: 44px; }
+  #app[data-screen="game"] .icon { height: 44px; }
+  #app[data-screen="game"] .facts { padding-block: 0 6px; }
+  #app[data-screen="game"] .board {
+    width: min(100% - 12px, 100dvh - 248px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+  #app[data-screen="game"] .keypad { gap: 8px; padding-block: 8px; }
+  #app[data-screen="game"] .actions button { min-height: 56px; }
+  #app[data-screen="game"] .digits button { height: 54px; }
 }
