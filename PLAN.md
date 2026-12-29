@@ -50,7 +50,7 @@ Steps for each task:
 | [x] | T11 Scoring | T01 | [#11](../../issues/11) |
 | [x] | T12 Moves: place, erase, notes | T04, T11 | [#12](../../issues/12) |
 | [x] | T13 Undo, completed units, win and loss | T12 | [#13](../../issues/13) |
-| [t] | T14 Saving | T01 | [#14](../../issues/14) |
+| [x] | T14 Saving | T01 | [#14](../../issues/14) |
 | [ ] | T15 Statistics maths | T01 | [#15](../../issues/15) |
 | | **Stage 3: playable game** | | |
 | [ ] | T16 Board | T04 | [#16](../../issues/16) |
@@ -180,7 +180,7 @@ computeStats(results, { level, period, now })
 
 **Events:** `{type:'placed', cell, digit, points}`, `{type:'mistake', cell}` (only when mistakes are visible), `{type:'unitDone', cells}`, `{type:'digitDone', digit}`, `{type:'fullButWrong'}`, `{type:'won'}`, `{type:'lost'}`.
 
-**Store:** `createStore(storage = localStorage)` returns `loadSettings, saveSettings, loadGame, saveGame(game | null), loadResults, startResult(game), finishResult(game, result, now), exportAll(), importAll(text)`.
+**Store:** `createStore(storage = localStorage)` returns `loadSettings, saveSettings, loadGame, saveGame(game | null), loadResults, startResult(game), finishResult(game, result, now), clearResults(), exportAll(), readBackup(text), importAll(text)`. The last two return `{ ok, games }` or `{ ok: false, error }`.
 
 **Screen switching:** `createRouter({ root, ctx, load })` returns `go(screen, params)`. `load(name)` gives a promise of the screen module. `main.js` has a list `SCREENS` of built screens; a task that adds a screen adds it there, and any other name shows `js/screens/soon.js`. In the address, `?screen=game&level=hard` opens a screen, and everything except `screen` becomes `params`. All CSS files are linked in `index.html`.
 
