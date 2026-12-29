@@ -4,7 +4,7 @@ export async function openWithClock(app, t, storage, before) {
   const page = await app.open(t, 'test/blank.html', { storage });
   if (before) await page.addInitScript(before);
   await page.clock.install();
-  await page.goto('../?screen=game');
+  await page.goto(new URL('../?screen=game', page.url()).href);
   await page.waitForSelector('[data-cell]');
   return page;
 }
