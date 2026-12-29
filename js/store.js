@@ -48,6 +48,8 @@ export function createStore(storage = localStorage) {
     saveGame: (game) => write('game', game),
     loadResults: () => cleanResults(read('results')),
     clearResults: () => write('results', []),
+    isHelpClosed: () => read('helpClosed') === true,
+    closeHelp: () => write('helpClosed', true),
 
     startResult(game) {
       const results = store.loadResults();

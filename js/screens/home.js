@@ -1,4 +1,5 @@
 import { LEVELS, clock } from '../ui/format.js';
+import { installHelp, needsInstallHelp, whenOfflineReady } from '../ui/install-help.js';
 import { openPanel } from '../ui/panel.js';
 import { tabs } from '../ui/tabs.js';
 
@@ -11,11 +12,19 @@ export function mount(root, { store, go }) {
       <img src="icons/icon-192.png" alt="" width="84" height="84">
       <h1>Offline Sudoku</h1>
       <p class="soft">Play anywhere, even on a plane.</p>
+      <p class="ready" data-testid="offline-ready" hidden>Ready for offline use</p>
+      ${needsInstallHelp(store) ? installHelp : ''}
       ${game ? `<button class="button continue" data-action="continue">Continue<small>${LEVELS[game.level]} · ${clock(game.elapsed)}</small></button>` : ''}
       <h2>New game</h2>
       <div class="levels">${Object.entries(LEVELS).map(([level, name]) => `<button data-level="${level}">${name}</button>`).join('')}</div>
     </div>
     ${tabs('home')}`;
+
+  whenOfflineReady(() => { root.querySelector('[data-testid="offline-ready"]')?.removeAttribute('hidden'); });
+  root.querySelector('[data-testid="help-close"]')?.addEventListener('click', () => {
+    store.closeHelp();
+    root.querySelector('[data-testid="install-help"]').remove();
+  });
 
   root.querySelector('.home').addEventListener('click', (e) => {
     const { action, level } = e.target.closest('button')?.dataset ?? {};
