@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { applyHint, getHint } from '../js/core/hints.js';
 import { erase, newGame, place, undo } from '../js/core/game.js';
 import { PEERS, UNITS_OF, UNITS } from '../js/core/grid.js';
+import { makeRng, pickPuzzle } from '../js/core/shuffle.js';
 import { PACK } from '../js/data/puzzles.js';
 import { savedData, useApp } from './helpers/app.js';
 import { act, enter, valueAt } from './helpers/play.js';
@@ -46,7 +47,7 @@ test('T24 B2: the fourth hint does nothing', async (t) => {
 
 test('T24 B3: the hint uses the easiest next step, and the selected cell when that is easy', () => {
   // Hints alone solve a master puzzle, always with the right digit and never harder than needed.
-  let game = newGame({ ...PACK.master[0], id: 'master-0', level: 'master' });
+  let game = newGame(pickPuzzle(PACK, 'master', makeRng(7)));
   while (game.status === 'playing') {
     const hint = getHint(game, null);
     assert.equal(hint.kind, 'place');
