@@ -4,6 +4,7 @@ import { makeRng, pickPuzzle } from '../core/shuffle.js';
 import { computeStats } from '../core/stats.js';
 import { PACK } from '../data/puzzles.js';
 import { createBoard } from '../ui/board.js';
+import { showEnd, showNotRight } from '../ui/end-panel.js';
 import { LEVELS, clock, number } from '../ui/format.js';
 import { ICONS } from '../ui/icons.js';
 import { createKeypad } from '../ui/keypad.js';
@@ -34,7 +35,8 @@ export function mount(root, ctx, params) {
   let selected = null;
   let notesOn = false;
 
-  const best = computeStats(store.loadResults(), { level: game.level }).bestScore.month;
+  const before = computeStats(store.loadResults(), { level: game.level });
+  const best = before.bestScore.month;
   root.innerHTML = `
     <header class="bar">
       <button class="icon" data-go="home" aria-label="Back">${ICONS.back}</button>
@@ -65,8 +67,19 @@ export function mount(root, ctx, params) {
   function play(move) {
     if (move.game === game) return;
     game = move.game;
-    store.saveGame(game);
+    store.saveGame(game.status === 'playing' ? game : null);
     render();
+    for (const event of move.events) react(event);
+  }
+
+  function react({ type }) {
+    if (type === 'won' || type === 'lost') {
+      timer.stop();
+      wakeLock.off();
+      store.finishResult(game, type);
+      showEnd(root, { game, before, go: ctx.go });
+    }
+    if (type === 'fullButWrong') showNotRight(root);
   }
 
   function enterDigit(digit) {

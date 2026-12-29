@@ -8,6 +8,13 @@
 .levels button { min-height: 50px; border-radius: var(--round); background: var(--card); box-shadow: 0 1px 0 var(--line); font-weight: 600; }
 .levels button:active { background: var(--tint); }
 
+@media (max-height: 700px) {
+  .home { gap: 7px; padding: 12px 20px; }
+  .home img { width: 56px; height: 56px; border-radius: 14px; }
+  .home h2 { margin-top: 10px; }
+  .levels button { min-height: 46px; }
+}
+
 /* The colour deepens with the level. */
 .levels button::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 10px; border-radius: 3px; background: var(--dot); }
 .levels [data-level="easy"] { --dot: #a9d5cb; }

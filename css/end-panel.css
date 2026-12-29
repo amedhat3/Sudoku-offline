@@ -1,0 +1,2 @@
+.bests { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.bests span { padding: 4px 12px; border-radius: 14px; background: #ffe9bd; color: #7a4a00; font-size: 15px; font-weight: 600; }
