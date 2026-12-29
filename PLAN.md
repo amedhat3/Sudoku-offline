@@ -65,7 +65,7 @@ Steps for each task:
 | [x] | T24 Hints | T08, T18 | [#24](../../issues/24) |
 | [x] | T25 Smart Hints | T24 | [#25](../../issues/25) |
 | [x] | T26 Animations | T18 | [#26](../../issues/26) |
-| [t] | T27 Sounds and vibration 📱 | T18 | [#27](../../issues/27) |
+| [~] | T27 Sounds and vibration 📱 | T18 | [#27](../../issues/27) |
 | [ ] | T28 Number-first input | T18 | [#28](../../issues/28) |
 | [ ] | T29 Backup and restore 📱 | T22 | [#29](../../issues/29) |
 | [ ] | T30 Install help 📱 | T03 | [#30](../../issues/30) |
@@ -184,7 +184,7 @@ computeStats(results, { level, period, now })
 
 **Screen switching:** `createRouter({ root, ctx, load })` returns `go(screen, params)`. `load(name)` gives a promise of the screen module. `main.js` imports every built screen at start and lists it in `SCREENS`. A task that adds a screen adds it there. Any other name shows `js/screens/soon.js`. In the address, `?screen=game&level=hard` opens a screen, and everything except `screen` becomes `params`. All CSS files are linked in `index.html`.
 
-**Screens:** each exports `mount(root, ctx, params)` and returns a clean-up function. `ctx = { store, settings, go(screen, params), fx }`, where `fx.sound(name)` and `fx.haptic()` do nothing until T27.
+**Screens:** each exports `mount(root, ctx, params)` and returns a clean-up function. `ctx = { store, settings, go(screen, params), fx }`, where `fx.sound(name)` plays `digit note mistake unit won lost` and `fx.haptic()` gives a light tap.
 
 **Components:**
 

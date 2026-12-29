@@ -16,6 +16,8 @@ import { showToast } from '../ui/toast.js';
 import { createWakeLock } from '../ui/wake-lock.js';
 
 const SAVE_EVERY = 5; // seconds, in case iOS closes the app without warning
+// One sound for each move: the first of these events that happened, or a soft one for notes, undo and erase.
+const EVENT_SOUNDS = { won: 'won', lost: 'lost', mistake: 'mistake', unitDone: 'unit', placed: 'digit' };
 const RECENT = 150; // puzzles that are not picked again yet
 
 function startGame(store, level) {
@@ -74,6 +76,9 @@ export function mount(root, ctx, params) {
     highlight = [];
     store.saveGame(game.status === 'playing' ? game : null);
     render();
+    const type = Object.keys(EVENT_SOUNDS).find((name) => move.events.some((e) => e.type === name));
+    ctx.fx.sound(EVENT_SOUNDS[type] ?? 'note');
+    ctx.fx.haptic();
     celebrate(move.events);
     for (const event of move.events) react(event);
   }
