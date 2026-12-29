@@ -45,7 +45,7 @@ Steps for each task:
 | [x] | T06 Shuffle and pick a puzzle | T05 | [#6](../../issues/6) |
 | [x] | T07 Difficulty rater, basic | T04 | [#7](../../issues/7) |
 | [x] | T08 Difficulty rater, advanced | T07 | [#8](../../issues/8) |
-| [t] | T09 Puzzle pack: Easy, Medium | T05, T07 | [#9](../../issues/9) |
+| [x] | T09 Puzzle pack: Easy, Medium | T05, T07 | [#9](../../issues/9) |
 | [ ] | T10 Puzzle pack: Hard, Expert, Master | T08, T09 | [#10](../../issues/10) |
 | [ ] | T11 Scoring | T01 | [#11](../../issues/11) |
 | [ ] | T12 Moves: place, erase, notes | T04, T11 | [#12](../../issues/12) |
@@ -107,7 +107,7 @@ js/main.js            start-up, list of built screens
 js/router.js          screen switching
 js/core/*.js          pure logic, no DOM, tested with node
 js/store.js           saving
-js/data/puzzles.js    generated puzzle pack
+js/data/puzzles.js    PACK, all levels from js/data/<level>.js (generated)
 js/ui/*.js            components
 js/screens/*.js       home, game, stats, settings
 test/Txx-*.test.js    tests of one task
