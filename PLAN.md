@@ -64,7 +64,7 @@ Steps for each task:
 | [x] | T23 Statistics screen | T14, T15 | [#23](../../issues/23) |
 | [x] | T24 Hints | T08, T18 | [#24](../../issues/24) |
 | [x] | T25 Smart Hints | T24 | [#25](../../issues/25) |
-| [ ] | T26 Animations | T18 | [#26](../../issues/26) |
+| [t] | T26 Animations | T18 | [#26](../../issues/26) |
 | [ ] | T27 Sounds and vibration 📱 | T18 | [#27](../../issues/27) |
 | [ ] | T28 Number-first input | T18 | [#28](../../issues/28) |
 | [ ] | T29 Backup and restore 📱 | T22 | [#29](../../issues/29) |
