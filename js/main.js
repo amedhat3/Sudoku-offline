@@ -1,3 +1,4 @@
+import { setUpOffline } from './offline.js';
 import { createRouter } from './router.js';
 
 const SCREENS = ['home'];
@@ -14,3 +15,4 @@ document.addEventListener('click', (e) => {
 
 const { screen = 'home', ...params } = Object.fromEntries(new URLSearchParams(location.search));
 ctx.go(screen, params);
+setUpOffline();

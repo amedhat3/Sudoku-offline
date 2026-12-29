@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "node tools/serve.mjs",
+    "precache": "node tools/precache.mjs",
     "verify": "node tools/verify.mjs"
   }
 }
