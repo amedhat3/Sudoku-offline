@@ -61,7 +61,7 @@ Steps for each task:
 | [~] | T21 End of game 📱 | T20 | [#21](../../issues/21) |
 | | **Stage 4: everything else** | | |
 | [x] | T22 Settings screen | T18 | [#22](../../issues/22) |
-| [ ] | T23 Statistics screen | T14, T15 | [#23](../../issues/23) |
+| [t] | T23 Statistics screen | T14, T15 | [#23](../../issues/23) |
 | [ ] | T24 Hints | T08, T18 | [#24](../../issues/24) |
 | [ ] | T25 Smart Hints | T24 | [#25](../../issues/25) |
 | [ ] | T26 Animations | T18 | [#26](../../issues/26) |
